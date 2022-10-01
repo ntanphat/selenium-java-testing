@@ -14,6 +14,7 @@ public class Topic_02_Locators {
 	String projectPath = System.getProperty("user.dir");
 	String osName = System.getProperty("os.name");
 	
+	
 	@BeforeClass
 	public void beforeClass() {
 		System.setProperty("webdriver.chrome.driver", projectPath + "/browserDrivers/chromedriver");
