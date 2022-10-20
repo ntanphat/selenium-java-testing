@@ -6,7 +6,7 @@
 		</attributes>
 	</classpathentry>
 	<classpathentry kind="src" path="src"/>
-	<classpathentry kind="lib" path="Libs/selenium-server-standalone-3.141.59.jar"/>
+	<classpathentry kind="lib" path="Libs/selenium-server-standalone-3.141.59.jar" sourcepath="Libs/client-combined-3.141.59-sources.jar"/>
 	<classpathentry kind="lib" path="Libs/testng-6.14.3.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
