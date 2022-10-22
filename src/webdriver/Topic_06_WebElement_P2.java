@@ -123,6 +123,11 @@ public class Topic_06_WebElement_P2 {
 		By pwTextBox = By.id("new_password");
 		By signupButton = By.id("create-account-enabled");
 		
+		//Click accept Customer setting
+		if (driver.findElement(By.cssSelector("div#onetrust-close-btn-container")).isDisplayed()) {
+			driver.findElement(By.cssSelector("div#onetrust-close-btn-container")).click();
+		}
+		
 		driver.findElement(pwTextBox).sendKeys("abc");
 		driver.findElement(signupButton).click();
 		sleepInSec(2);
@@ -136,7 +141,7 @@ public class Topic_06_WebElement_P2 {
 		
 		driver.findElement(pwTextBox).clear();
 		driver.findElement(pwTextBox).sendKeys("ABC");
-		driver.findElement(signupButton).click();
+		//driver.findElement(signupButton).click();
 		sleepInSec(2);
 		
 		//Verify upper case
@@ -148,7 +153,7 @@ public class Topic_06_WebElement_P2 {
 		
 		driver.findElement(pwTextBox).clear();
 		driver.findElement(pwTextBox).sendKeys("123");
-		driver.findElement(signupButton).click();
+		//driver.findElement(signupButton).click();
 		sleepInSec(2);
 		
 		//Verify number
@@ -160,7 +165,7 @@ public class Topic_06_WebElement_P2 {
 		
 		driver.findElement(pwTextBox).clear();
 		driver.findElement(pwTextBox).sendKeys("!@#");
-		driver.findElement(signupButton).click();
+		//driver.findElement(signupButton).click();
 		sleepInSec(2);
 		
 		//Verify special character
@@ -172,7 +177,7 @@ public class Topic_06_WebElement_P2 {
 		
 		driver.findElement(pwTextBox).clear();
 		driver.findElement(pwTextBox).sendKeys("ABCGHJUI");
-		driver.findElement(signupButton).click();
+		//driver.findElement(signupButton).click();
 		sleepInSec(2);
 		
 		//Verify 8 character
