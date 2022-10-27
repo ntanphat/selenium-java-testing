@@ -75,22 +75,36 @@ public class Topic_07_Textbox_Textarea {
 		//Verify Account information
 		Assert.assertEquals(driver.findElement(By.name("firstName")).getAttribute("value"),"Felix");
 		Assert.assertEquals(driver.findElement(By.name("lastName")).getAttribute("value"),"Ng");
-		Assert.assertEquals(driver.findElement(By.name("//label[text()='Employee Id']/parent::div/following-sibling::div/input")).getAttribute("_value"),employeeID);
+		Assert.assertEquals(driver.findElement(By.xpath("//label[text()='Employee Id']/parent::div/following-sibling::div/input")).getAttribute("value"),employeeID);
 		
 		//Click Immigration
-		driver.findElement(By.xpath("//a[text()=Immigration']"));
+		driver.findElement(By.xpath("//a[text()='Immigration']")).click();
 		sleepInSec(5);
 		
-		//Add information
+		//Add Immigration information
 		driver.findElement(By.xpath("//h6[text()='Assigned Immigration Records']/following-sibling::button")).click();
 		String passportNum= "521307389";
 		String commandInput = "This is generated data of real people \nof real people";
 		driver.findElement(By.xpath("//label[text()='Number']/parent::div/following-sibling::div/input")).sendKeys(passportNum);
 		driver.findElement(By.xpath("//label[text()='Comments']/parent::div/following-sibling::div/textarea")).sendKeys(commandInput);
 		
-		//Click Save
+		//Click Save Immigration
 		driver.findElement(By.xpath("//button[contains(string(),'Save')]")).click();
 		sleepInSec(8);
+		
+		//Click Edit
+		driver.findElement(By.xpath("//i[contains(@class,'pencil')]")).click();
+		sleepInSec(3);
+		
+		//Verify Immigration Information
+		Assert.assertEquals(driver.findElement(By.xpath("//label[text()='Number']/parent::div/following-sibling::div/input")).getAttribute("value"),passportNum);
+		Assert.assertEquals(driver.findElement(By.xpath("//label[text()='Comments']/parent::div/following-sibling::div/textarea")).getAttribute("value"),commandInput);
+		
+		//Log Out
+		driver.findElement(By.xpath("//p[@class='oxd-userdropdown-name']")).click();
+		driver.findElement(By.xpath("//a[text()='Logout']")).click();
+		sleepInSec(3);
+		
 	}
 	
 	@Test
