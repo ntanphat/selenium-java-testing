@@ -1,6 +1,5 @@
 package webdriver;
 
-import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
@@ -10,6 +9,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
@@ -33,24 +33,62 @@ public class Topic_09_Custome_DropDownList {
 		driver.manage().window().maximize();
 	}
 	
-	@Test
+	//@Test
 	public void TC_01_JQuery() {
 		driver.get("https://jqueryui.com/resources/demos/selectmenu/default.html");
 		
-		//1. Click location to expand drop down list
-		driver.findElement(By.id("speed-button")).click();
-		//2. Wait element to visible - Select locator is presented all elements
-		explicitWait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(By.cssSelector("ul#speed-menu li.ui-menu-item div")));
+		//Select Speed DropDownList
+		selectItemInDropDownList("#speed-button", "ul#speed-menu li.ui-menu-item div", "Medium");
+		Assert.assertEquals(driver.findElement(By.cssSelector("span#speed-button span.ui-selectmenu-text")).getText(), "Medium");
+		sleepInSec(5);
 		
-		List<WebElement> speedDropDownItems = driver.findElements(By.cssSelector("ul#speed-menu li.ui-menu-item div"));
+		//Select Title DDL
+		selectItemInDropDownList("#salutation-button", "ul#salutation-menu li.ui-menu-item div", "Dr.");
+		Assert.assertEquals(driver.findElement(By.cssSelector("span#salutation-button span.ui-selectmenu-text")).getText(), "Dr.");
+		sleepInSec(5);
 		
-		for (WebElement tmpItem : speedDropDownItems) {
-			String itemText = tmpItem.getText();
-			System.out.println(itemText);
-			if(itemText.equals("Medium")) {
-				tmpItem.click();
-			}
-		}
+		selectItemInDropDownList("#salutation-button", "ul#salutation-menu li.ui-menu-item div", "Prof.");
+		Assert.assertEquals(driver.findElement(By.cssSelector("span#salutation-button span.ui-selectmenu-text")).getText(), "Prof.");
+		sleepInSec(5);
+	}
+	
+	//@Test
+	public void TC_02_ReactJS() {
+		driver.get("https://react.semantic-ui.com/maximize/dropdown-example-selection/");
+		
+		selectItemInDropDownList("i.dropdown.icon", "span.text", "Elliot Fu");
+		Assert.assertEquals(driver.findElement(By.cssSelector("div.text")).getText(), "Elliot Fu");
+		sleepInSec(5);
+		
+		selectItemInDropDownList("i.dropdown.icon", "span.text", "Stevie Feliciano");
+		Assert.assertEquals(driver.findElement(By.cssSelector("div.text")).getText(), "Stevie Feliciano");
+		sleepInSec(5);
+	}
+	
+	//@Test
+	public void TC_03_VueJS() {
+		driver.get("https://mikerodham.github.io/vue-dropdowns/");
+		
+		selectItemInDropDownList("li.dropdown-toggle", "ul.dropdown-menu a", "Second Option");
+		Assert.assertEquals(driver.findElement(By.cssSelector("li.dropdown-toggle")).getText().trim(), "Second Option");
+		sleepInSec(5);
+		
+		selectItemInDropDownList("li.dropdown-toggle", "ul.dropdown-menu a", "First Option");
+		Assert.assertEquals(driver.findElement(By.cssSelector("li.dropdown-toggle")).getText(), "First Option");
+		sleepInSec(5);
+	}
+	
+	@Test
+	public void TC_04_Editable() {
+		driver.get("https://react.semantic-ui.com/maximize/dropdown-example-search-selection/");
+		
+		enterAndSelectItemInDropDownList("input.search", "span.text", "Australia");
+		Assert.assertEquals(driver.findElement(By.cssSelector("div.text")).getText().trim(), "Australia");
+		sleepInSec(5);
+		
+		enterAndSelectItemInDropDownList("input.search", "span.text", "Angola");
+		Assert.assertEquals(driver.findElement(By.cssSelector("div.text")).getText().trim(), "Angola");
+		sleepInSec(5);
 		
 	}
 	
@@ -58,4 +96,51 @@ public class Topic_09_Custome_DropDownList {
 	public void afterClass() {
 		driver.close();
 	}
+	
+	public void sleepInSec(long timeInSec) {
+		try {
+			Thread.sleep(timeInSec * 1000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+	
+	public void selectItemInDropDownList(String parentCss, String allItemsCss, String expectedItem) {
+		//1. Click location to expand drop down list
+		driver.findElement(By.cssSelector(parentCss)).click();
+		//2. Wait element to visible - Select locator is presented all elements
+		explicitWait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(By.cssSelector(allItemsCss)));
+		
+		List<WebElement> speedDropDownItems = driver.findElements(By.cssSelector(allItemsCss));
+		
+		for (WebElement tmpItem : speedDropDownItems) {
+			//System.out.println(itemText);
+			if(tmpItem.getText().trim().equals(expectedItem)) {
+				tmpItem.click();
+				break;
+			}
+		}
+	}
+
+	public void enterAndSelectItemInDropDownList(String textBoxCss, String allItemsCss, String expectedItem) {
+		//1. Enter text and select matching expected text
+		driver.findElement(By.cssSelector(textBoxCss)).clear();
+		driver.findElement(By.cssSelector(textBoxCss)).sendKeys(expectedItem);
+		sleepInSec(1);
+		
+		//2. Wait element to visible - Select locator is presented all elements
+		explicitWait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(By.cssSelector(allItemsCss)));
+		
+		List<WebElement> speedDropDownItems = driver.findElements(By.cssSelector(allItemsCss));
+		
+		for (WebElement tmpItem : speedDropDownItems) {
+			//System.out.println(itemText);
+			if(tmpItem.getText().trim().equals(expectedItem)) {
+				tmpItem.click();
+				break;
+			}
+		}
+	}
+
 }
