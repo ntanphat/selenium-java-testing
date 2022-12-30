@@ -72,8 +72,8 @@ public class Topic_15_Action_Part_3 {
 		Assert.assertFalse(driver.findElement(By.cssSelector("li.context-menu-icon-quit")).isDisplayed());
 	}
 	
-	@Test
-	public void TC03_Drag_And_Drop_HTML4() {
+	//@Test
+	public void TC04_Drag_And_Drop_HTML4() {
 		driver.get("https://automationfc.github.io/kendo-drag-drop/");
 		sleepInSec(3);
 		
@@ -96,6 +96,12 @@ public class Topic_15_Action_Part_3 {
 		bigCircleHEXA = bigCircleHEXA.toLowerCase();
 		
 		Assert.assertEquals(bigCircleHEXA, "#03a9f4");
+	}
+	
+	@Test
+	public void TC05_Drag_And_Drop_HTML5() {
+		driver.get("https://automationfc.github.io/kendo-drag-drop/");
+		sleepInSec(3);
 	}
 	
 	@AfterClass
