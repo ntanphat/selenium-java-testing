@@ -16,7 +16,7 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-public class Topic_16_Popup_Part_1 {
+public class Topic_16_Popup_Part_1_Fixed_In_DOM {
 	WebDriver driver;
 	String prjPath = System.getProperty("user.dir");
 	String osName = System.getProperty("os.name");
@@ -42,7 +42,7 @@ public class Topic_16_Popup_Part_1 {
 		driver = new ChromeDriver(options);
 		
 		driver.manage().window().maximize();
-		driver.manage().timeouts().implicitlyWait(10, TimeUnit.MINUTES);
+		driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
 	}
 	
 	//@Test
