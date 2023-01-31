@@ -24,7 +24,7 @@ public class Topic_16_Popup_Part_1_Fixed_In_DOM {
 	@BeforeClass
 	public void beforeClass() {
 		if (osName.contains("Mac")) {
-			System.setProperty("webdriver.gecko.driver", prjPath + "/browserDrivers/geckodriver");
+			System.setProperty("webdriver.chrome.driver", prjPath + "/browserDrivers/chromedriver");
 		} else {
 			System.setProperty("webdriver.chrome.driver", prjPath + "/browserDriversW/chromedriver.exe");
 		}
