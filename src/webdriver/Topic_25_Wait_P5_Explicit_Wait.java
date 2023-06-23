@@ -77,22 +77,45 @@ public class Topic_25_Wait_P5_Explicit_Wait {
 
 	}
 
+	@Test
 	public void TC_01_Timeout_Less_Than_5_Seconds() {
+		explicitWait = new WebDriverWait(driver, 3);
 		driver.get("https://automationfc.github.io/dynamic-loading/");
 		driver.findElement(By.cssSelector("div#start>button")).click();
-		Assert.assertTrue(driver.findElement(By.xpath("//div[string()='Hello World!']")).isDisplayed());
+		//Wait for loading bar is invisibled
+		explicitWait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector("div#loading")));
+		//Wait for text is displayed
+		explicitWait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.cssSelector("div#finish>h4")));
+		explicitWait.until(ExpectedConditions.textToBe(By.cssSelector("div#finish>h4"), "Hello World!"));
+		Assert.assertEquals(driver.findElement(By.cssSelector("div#finish>h4")).getText(),"Hello World!");
 	}
 
+	@Test
 	public void TC_02_Timeout_Equal_5_Seconds() {
+		explicitWait = new WebDriverWait(driver, 5);
 		driver.get("https://automationfc.github.io/dynamic-loading/");
 		driver.findElement(By.cssSelector("div#start>button")).click();
-		Assert.assertTrue(driver.findElement(By.xpath("//div[string()='Hello World!']")).isDisplayed());
+		
+		explicitWait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector("div#loading")));
+		
+		explicitWait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.cssSelector("div#finish>h4")));
+		explicitWait.until(ExpectedConditions.textToBe(By.cssSelector("div#finish>h4"), "Hello World!"));
+		
+		Assert.assertEquals(driver.findElement(By.cssSelector("div#finish>h4")).getText(),"Hello World!");
 	}
 
+	@Test
 	public void TC_03_Timeout_More_Than_5_Seconds() {
+		explicitWait = new WebDriverWait(driver, 10);
 		driver.get("https://automationfc.github.io/dynamic-loading/");
 		driver.findElement(By.cssSelector("div#start>button")).click();
-		Assert.assertTrue(driver.findElement(By.xpath("//div[string()='Hello World!']")).isDisplayed());
+		
+		explicitWait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector("div#loading")));
+		
+		explicitWait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.cssSelector("div#finish>h4")));
+		explicitWait.until(ExpectedConditions.textToBe(By.cssSelector("div#finish>h4"), "Hello World!"));
+		
+		Assert.assertEquals(driver.findElement(By.cssSelector("div#finish>h4")).getText(),"Hello World!");
 	}
 
 	public void TC_04_Wait_For_Frame() {
@@ -136,7 +159,6 @@ public class Topic_25_Wait_P5_Explicit_Wait {
 
 	}
 
-	@Test
 	public void TC_06_URL_Title() {
 		explicitWait = new WebDriverWait(driver, 10);
 		driver.get("http://live.techpanda.org/");
