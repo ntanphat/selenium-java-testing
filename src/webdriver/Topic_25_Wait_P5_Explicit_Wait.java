@@ -78,7 +78,7 @@ public class Topic_25_Wait_P5_Explicit_Wait {
 	}
 
 	@Test
-	public void TC_01_Timeout_Less_Than_5_Seconds() {
+	public void TC_07_Timeout_Less_Than_5_Seconds() {
 		explicitWait = new WebDriverWait(driver, 3);
 		driver.get("https://automationfc.github.io/dynamic-loading/");
 		driver.findElement(By.cssSelector("div#start>button")).click();
@@ -91,7 +91,7 @@ public class Topic_25_Wait_P5_Explicit_Wait {
 	}
 
 	@Test
-	public void TC_02_Timeout_Equal_5_Seconds() {
+	public void TC_08_Timeout_Equal_5_Seconds() {
 		explicitWait = new WebDriverWait(driver, 5);
 		driver.get("https://automationfc.github.io/dynamic-loading/");
 		driver.findElement(By.cssSelector("div#start>button")).click();
@@ -105,7 +105,7 @@ public class Topic_25_Wait_P5_Explicit_Wait {
 	}
 
 	@Test
-	public void TC_03_Timeout_More_Than_5_Seconds() {
+	public void TC_09_Timeout_More_Than_5_Seconds() {
 		explicitWait = new WebDriverWait(driver, 10);
 		driver.get("https://automationfc.github.io/dynamic-loading/");
 		driver.findElement(By.cssSelector("div#start>button")).click();
